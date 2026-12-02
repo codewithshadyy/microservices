@@ -140,7 +140,9 @@ app.get("/:id", async (req, res) => {
 
                 const product = result.rows[0];
 
-                // 3. Cache is optional; the DB result is what we return.
+             
+            
+                
                 if (redisClient.isReady) {
                     try {
                         await redisClient.set(
