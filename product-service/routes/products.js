@@ -105,7 +105,8 @@ app.get("/:id", async (req, res) => {
         console.log("Redis unavailable: using PostgreSQL");
     }
 
-    // 2. Share an in-flight database lookup.
+    
+    
     let productPromise = inFlightRequests.get(cacheKey);
 
     if (!productPromise) {
