@@ -111,7 +111,7 @@ app.get("/:id", async (req, res) => {
     if (!productPromise) {
         productPromise = (async () => {
             try {
-                // Recheck Redis, but never let this read block the DB fallback.
+             
                 if (redisClient.isReady) {
                     try {
                         const cachedAgain = await redisClient.get(cacheKey);
@@ -142,7 +142,7 @@ app.get("/:id", async (req, res) => {
 
              
             
-                
+
                 if (redisClient.isReady) {
                     try {
                         await redisClient.set(
